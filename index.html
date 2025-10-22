@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Princess Nourhan 💖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c0fe);
+      background-size: 800% 800%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Comic Sans MS", cursive;
+      overflow: hidden;
+      animation: gradientShift 20s ease infinite;
+      cursor: crosshair;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 2.8em;
+      color: #fff;
+      text-shadow: 0 0 8px #ff4b5c, 0 0 20px #ff4b5c;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #typing {
+      font-size: 1.7em;
+      color: #fff;
+      text-align: center;
+      min-height: 60px;
+      margin-bottom: 20px;
+      max-width: 90%;
+      text-shadow: 0 0 8px #ff4b5c, 0 0 20px #ff4b5c;
+      line-height: 1.4em;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff4b5c, #ff7eb3);
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff4b5c;
+      transition: 0.4s;
+      margin: 8px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #ff1f3d;
+    }
+
+    .heart, .star {
+      position: absolute;
+      font-size: 2em;
+      animation: floatUp 5s ease-in infinite;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .final-text {
+      display: none;
+      font-size: 2.3em;
+      color: white;
+      text-shadow: 0 0 15px #fff, 0 0 30px #ff4b5c;
+      animation: heartbeat 1.5s ease-in-out infinite;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 10px white;
+      pointer-events: none;
+      animation: sparkleFade 1s forwards;
+    }
+
+    @keyframes sparkleFade {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(2); }
+    }
+
+    .firework {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 For My Princess Nourhan 👑</h1>
+  <div id="typing"></div>
+
+  <button onclick="startMagic()">💫 Start the Magic</button>
+
+  <div class="final-text" id="finalText">✨ I Love You So Much Nourhan ❤️ Forever And Ever ✨</div>
+
+  <audio id="bg-music" loop muted>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_ba8d02e6e6.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const messages = [
+      "Hey Nourhan… 👸",
+      "Every time I see your smile, my heart skips a beat ❤️",
+      "You're the sparkle in my world ✨",
+      "My love for you grows like code in an infinite loop 😚",
+      "You're not just in my heart… you ARE my heart 💘",
+      "Your name is written on every heartbeat of mine 💓",
+      "The stars look jealous because you shine brighter 🌟",
+      "Nourhan, you're my princess, my forever love 👑",
+      "As Your name says, You are literally a Divine Light of royalty My Queen 👑"
+    ];
+
+    let index = 0;
+    let charIndex = 0;
+    const typingElement = document.getElementById("typing");
+    const music = document.getElementById("bg-music");
+    const finalText = document.getElementById("finalText");
+    let started = false;
+
+    function typeMessage() {
+      if (charIndex < messages[index].length) {
+        typingElement.innerHTML += messages[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeMessage, 70);
+      } else {
+        setTimeout(() => {
+          if (index === messages.length - 1) {
+            showFinalText();
+          } else {
+            typingElement.innerHTML = "";
+            index++;
+            charIndex = 0;
+            typeMessage();
+          }
+        }, 2000);
+      }
+    }
+
+    function showFinalText() {
+      finalText.style.display = "block";
+      launchFireworks();
+    }
+
+    function createHeart() {
+      const el = document.createElement('div');
+      el.classList.add(Math.random() > 0.5 ? 'heart' : 'star');
+      el.innerHTML = Math.random() > 0.5 ? "❤️" : "✨";
+      el.style.left = Math.random() * window.innerWidth + 'px';
+      el.style.top = window.innerHeight + 'px';
+      el.style.fontSize = (Math.random() * 20 + 25) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+    }
+
+    function launchFireworks() {
+      for (let i = 0; i < 15; i++) {
+        const firework = document.createElement('div');
+        firework.classList.add('firework');
+        firework.style.width = firework.style.height = Math.random() * 10 + 5 + 'px';
+        firework.style.left = Math.random() * window.innerWidth + 'px';
+        firework.style.top = Math.random() * window.innerHeight + 'px';
+        firework.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1000);
+      }
+    }
+
+    function startMagic() {
+      if (started) return;
+      started = true;
+      music.muted = false;
+      music.volume = 0.5;
+      music.play().catch(err => console.log("Music blocked", err));
+      typeMessage();
+      setInterval(createHeart, 400);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = e.pageX + 'px';
+      sparkle.style.top = e.pageY + 'px';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    });
+  </script>
+</body>
+</html>
